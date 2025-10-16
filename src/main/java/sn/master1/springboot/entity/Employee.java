@@ -1,5 +1,6 @@
 package sn.master1.springboot.entity;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
 import lombok.*;
 
 import java.time.LocalDate;
@@ -22,6 +23,10 @@ public class Employee {
 
     @NonNull
     private String lastName;
+
+    @NonNull
+    @Column(unique = true)
+    private String email;
 
     private LocalDate dateOfBirth;
 

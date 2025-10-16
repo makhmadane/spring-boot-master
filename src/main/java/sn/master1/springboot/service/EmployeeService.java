@@ -2,50 +2,43 @@ package sn.master1.springboot.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import sn.master1.springboot.dto.EmployeeRequest;
 import sn.master1.springboot.dto.EmployeeResponse;
 import sn.master1.springboot.entity.Employee;
+import sn.master1.springboot.exceptions.DuplicateResourceException;
+import sn.master1.springboot.mapper.EmployeeMapper;
 import sn.master1.springboot.repository.EmployeeRepository;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 @Service
 @RequiredArgsConstructor
 public class EmployeeService {
 
     private final EmployeeRepository employeeRepository;
+    private final EmployeeMapper employeeMapper;
 
     public List<EmployeeResponse> getEmployees() {
         List<Employee> employees = employeeRepository.findAll();
         List<EmployeeResponse> employeeResponses = new ArrayList<>();
         employees.forEach(employee -> {
-            EmployeeResponse employeeResponse = new EmployeeResponse();
-            employeeResponse.setFirstName(employee.getFirstName());
-            employeeResponse.setLastName(employee.getLastName());
-            employeeResponse.setDateOfBirth(employee.getDateOfBirth());
-            employeeResponse.setAge(2025-employee.getDateOfBirth().getYear());
-            employeeResponses.add(employeeResponse);
+            //Employee => EmployeeResponse
+            employeeResponses.add(employeeMapper.toEmployeeResponse(employee));
 
         });
         return employeeResponses;
     }
 
     public EmployeeResponse saveEmployee(EmployeeRequest employeeRequest) {
-        Employee employee = new Employee();
-        employee.setFirstName(employeeRequest.getFirstName());
-        employee.setLastName(employeeRequest.getLastName());
-        employee.setDateOfBirth(employeeRequest.getDateOfBirth());
-        employeeRepository.save(employee);
+            if(employeeRepository.existsByEmail(employeeRequest.getEmail())){
+                throw new DuplicateResourceException("Cet email existe deja");
+            }
+            //EmployeeRequest => Employee
+            Employee employee = employeeRepository.save(employeeMapper.toEmployee(employeeRequest));
+            return employeeMapper.toEmployeeResponse(employee);
 
-        EmployeeResponse employeeResponse = new EmployeeResponse();
-        employeeResponse.setFirstName(employee.getFirstName());
-        employeeResponse.setLastName(employee.getLastName());
-        employeeResponse.setDateOfBirth(employee.getDateOfBirth());
-        employeeResponse.setAge(2025-employee.getDateOfBirth().getYear());
-
-        return employeeResponse;
     }
 
     public Optional<Employee> getEmployee(Integer id) {

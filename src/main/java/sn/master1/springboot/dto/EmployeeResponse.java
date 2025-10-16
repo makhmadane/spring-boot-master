@@ -16,5 +16,6 @@ public class EmployeeResponse {
     private LocalDate dateOfBirth;
 
     private Integer age;
+    private String email;
 
 }
