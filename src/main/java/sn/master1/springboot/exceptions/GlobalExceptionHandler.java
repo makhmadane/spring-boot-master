@@ -26,7 +26,12 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(map) ;
     }
     @ExceptionHandler(value = {DuplicateResourceException.class})
-    public ResponseEntity<?>  handleRessourceNotFound(DuplicateResourceException e){
+    public ResponseEntity<?>  handleRessourceDuplicate(DuplicateResourceException e){
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+    }
+
+    @ExceptionHandler(value = {ResourceNotFoundException.class})
+    public ResponseEntity<?>  handleRessourceNotFound(ResourceNotFoundException e){
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
     }
 
