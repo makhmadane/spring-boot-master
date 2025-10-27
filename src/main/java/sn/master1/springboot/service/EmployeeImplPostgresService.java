@@ -3,9 +3,14 @@ package sn.master1.springboot.service;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import sn.master1.springboot.dto.EmployeeRequest;
 import sn.master1.springboot.dto.EmployeeResponse;
+import sn.master1.springboot.dto.PageResponse;
 import sn.master1.springboot.entity.Employee;
 import sn.master1.springboot.exceptions.DuplicateResourceException;
 import sn.master1.springboot.exceptions.ResourceNotFoundException;
@@ -13,6 +18,7 @@ import sn.master1.springboot.mapper.EmployeeMapStruct;
 import sn.master1.springboot.mapper.EmployeeMapper;
 import sn.master1.springboot.repository.EmployeeRepository;
 import sn.master1.springboot.service.interf.EmployeeInterface;
+
 
 import java.util.*;
 @Service
@@ -24,15 +30,14 @@ public class EmployeeImplPostgresService implements EmployeeInterface {
     private final EmployeeMapStruct employeeMapStruct;
 
     @Override
-    public List<EmployeeResponse> getEmployees() {
-        List<Employee> employees = employeeRepository.findAll();
-        List<EmployeeResponse> employeeResponses = new ArrayList<>();
-        employees.forEach(employee -> {
-            //Employee => EmployeeResponse
-            employeeResponses.add(employeeMapStruct.toEmployeeResponse(employee));
+    public PageResponse<EmployeeResponse> getEmployees(Pageable pageable) {
+        Page<Employee> employees = employeeRepository.findAll(pageable);
 
-        });
-        return employeeResponses;
+        Page<EmployeeResponse> employeeResponses =  employees.map(
+                employee -> employeeMapStruct.toEmployeeResponse(employee)
+        );
+
+        return PageResponse.of(employeeResponses);
     }
 
     @Transactional
@@ -56,5 +61,25 @@ public class EmployeeImplPostgresService implements EmployeeInterface {
                 .orElseThrow(()-> new ResourceNotFoundException("Employee non trouve"));
 
         return employeeMapStruct.toEmployeeResponse(employee);
+    }
+
+    @Override
+    public PageResponse<EmployeeResponse> searchEmployee(String prenom, String nom, Pageable pageable) {
+        Page<Employee> employees =   employeeRepository.findByFirstNameAndLastName(prenom, nom, pageable);
+        Page<EmployeeResponse> employeeResponses =  employees.map(
+                employee -> employeeMapStruct.toEmployeeResponse(employee)
+        );
+
+        return PageResponse.of(employeeResponses);
+    }
+
+    @Override
+    public PageResponse<EmployeeResponse> searchEmployeeV2(Specification specification, Pageable pageable) {
+        Page<Employee> employees =   employeeRepository.findAll(specification,  pageable);
+        Page<EmployeeResponse> employeeResponses =  employees.map(
+                employee -> employeeMapStruct.toEmployeeResponse(employee)
+        );
+
+        return PageResponse.of(employeeResponses);
     }
 }
