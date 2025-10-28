@@ -2,6 +2,7 @@ package sn.master1.springboot;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import sn.master1.springboot.entity.Employee;
 
 
 @SpringBootApplication
@@ -17,6 +18,8 @@ public class SpringbootApplication {
 			employeeRepository.delete(employeeRepository.findById(52).get());
         };
 	}*/
+
+	Employee employee = Employee.builder().firstName("").lastName("").build();
 
 
 

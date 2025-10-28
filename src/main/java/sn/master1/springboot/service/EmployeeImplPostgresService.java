@@ -74,6 +74,16 @@ public class EmployeeImplPostgresService implements EmployeeInterface {
     }
 
     @Override
+    public PageResponse<EmployeeResponse> searchEmployee(String prenom, String nom, String email, Pageable pageable) {
+        Page<Employee> employees =   employeeRepository.findByFirstNameAndLastNameAndEmail(prenom, nom, email, pageable);
+        Page<EmployeeResponse> employeeResponses =  employees.map(
+                employee -> employeeMapStruct.toEmployeeResponse(employee)
+        );
+
+        return PageResponse.of(employeeResponses);
+    }
+
+    @Override
     public PageResponse<EmployeeResponse> searchEmployeeV2(Specification specification, Pageable pageable) {
         Page<Employee> employees =   employeeRepository.findAll(specification,  pageable);
         Page<EmployeeResponse> employeeResponses =  employees.map(

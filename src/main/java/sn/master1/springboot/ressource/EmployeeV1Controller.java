@@ -18,14 +18,13 @@ import sn.master1.springboot.dto.PageResponse;
 import sn.master1.springboot.entity.Employee;
 import sn.master1.springboot.repository.predicate.EmployeeSpecification;
 import sn.master1.springboot.service.EmployeeImplPostgresService;
-import java.util.List;
 
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/api/employees")
+@RequestMapping("/api/v1/employees")
 @Tag(name = "Employees", description = "Api de gestion des employees")
 @Slf4j
-public class EmployeeController {
+public class EmployeeV1Controller {
 
     private final EmployeeImplPostgresService employeeImplPostgresService;
 

@@ -20,4 +20,6 @@ public interface EmployeeRepository  extends JpaRepository<Employee, Integer> , 
     boolean existsByEmail(@Email(message = "tu dois respecter le format email") @NotBlank(message = "Email est obligatoire et ne doit pas etre null") String email);
 
     Page<Employee> findByFirstNameAndLastName(String firstName, String lastName, Pageable pageable);
+
+    Page<Employee> findByFirstNameAndLastNameAndEmail(String firstName, String lastName, String email, Pageable pageable);
 }

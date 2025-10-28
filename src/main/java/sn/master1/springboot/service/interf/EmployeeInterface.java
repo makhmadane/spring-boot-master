@@ -16,4 +16,5 @@ public interface EmployeeInterface {
      EmployeeResponse getEmployee(Integer id);
      PageResponse<EmployeeResponse> searchEmployeeV2(Specification specification, Pageable pageable);
      PageResponse<EmployeeResponse> searchEmployee(String prenom, String nom, Pageable pageable);
+     PageResponse<EmployeeResponse> searchEmployee(String prenom, String nom,  String email,Pageable pageable);
 }

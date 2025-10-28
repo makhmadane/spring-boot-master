@@ -11,6 +11,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 @RequiredArgsConstructor
+@Builder
 @Table(name = "employees")
 public class Employee {
 
@@ -29,6 +30,9 @@ public class Employee {
     private String email;
 
     private LocalDate dateOfBirth;
+
+    private String gender;
+
 
 
 
