@@ -19,8 +19,6 @@ public class SpringbootApplication {
         };
 	}*/
 
-	Employee employee = Employee.builder().firstName("").lastName("").build();
-
 
 
 }

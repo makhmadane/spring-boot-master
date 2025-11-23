@@ -37,7 +37,7 @@ public class EmployeeV1Controller {
     @PostMapping
     public ResponseEntity<EmployeeResponse>  saveEmployee(@Valid @RequestBody EmployeeRequest employeeRequest) {
         log.info("Start save employee");
-        EmployeeResponse employeeResponse = employeeImplPostgresService.saveEmployee(employeeRequest);
+        EmployeeResponse employeeResponse =  employeeImplPostgresService.saveEmployee(employeeRequest);
         log.info("End save employee");
         return ResponseEntity.status(HttpStatus.CREATED)
                .body(employeeResponse);

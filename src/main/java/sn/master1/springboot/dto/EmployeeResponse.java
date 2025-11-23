@@ -7,6 +7,8 @@ import java.time.LocalDate;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Getter
+@Setter
 public class EmployeeResponse {
 
     private String firstName;

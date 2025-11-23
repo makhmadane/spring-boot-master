@@ -1,9 +1,12 @@
 package sn.master1.springboot.entity;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import lombok.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Getter
@@ -11,7 +14,6 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 @RequiredArgsConstructor
-@Builder
 @Table(name = "employees")
 public class Employee {
 
@@ -32,6 +34,10 @@ public class Employee {
     private LocalDate dateOfBirth;
 
     private String gender;
+
+    @OneToMany(mappedBy = "employee", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference
+    private List<Document> images = new ArrayList<>();
 
 
 
